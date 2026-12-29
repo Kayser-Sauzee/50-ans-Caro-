@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>50 ans Caro 🥳🍹🍾🎈</title>
+  <style>
+    :root {
+      --primary: #d946ef;
+      --primary-dark: #a21caf;
+      --accent: #f59e0b;
+      --bg: #fdf4ff;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --ok: #10b981;
+      --warn: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #fdf4ff 0%, #fff7ed 100%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      background: var(--card);
+      padding: 24px 20px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(162, 28, 175, 0.08);
+      margin-bottom: 20px;
+      border-top: 5px solid var(--primary);
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .dates {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .lieu-link {
+      display: inline-block;
+      margin-top: 4px;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 600;
+      background: #fae8ff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    .lieu-link:hover { background: #f5d0fe; }
+
+    .programme {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+      text-align: left;
+    }
+
+    .prog-step {
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+    .prog-step strong { color: var(--primary-dark); display: block; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: #e5e7eb;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--primary-dark);
+      color: white;
+      box-shadow: 0 4px 12px rgba(162, 28, 175, 0.25);
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      margin-bottom: 20px;
+    }
+
+    .edit-banner {
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+    }
+    .edit-banner select {
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      font-size: 0.95rem;
+      background: white;
+    }
+
+    .form-group { margin-bottom: 16px; }
+    label.field-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(217, 70, 239, 0.15);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .check-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .check-card:hover { background: #fdf4ff; border-color: var(--primary); }
+    .check-card input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary-dark);
+      cursor: pointer;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+    .btn-submit:active { transform: scale(0.99); }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-cancel-edit {
+      background: none;
+      border: none;
+      color: #b45309;
+      text-decoration: underline;
+      font-size: 0.85rem;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-align: center;
+      display: none;
+    }
+    .status-msg.ok { display: block; background: #d1fae5; color: #065f46; }
+    .status-msg.err { display: block; background: #fee2e2; color: #991b1b; }
+
+    /* Synthèse */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stat-box {
+      background: #fdf4ff;
+      border: 1px solid #f5d0fe;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-box .num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .stat-box .lbl {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .progress-wrap {
+      margin-bottom: 20px;
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .progress-bar {
+      height: 16px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--ok), var(--accent));
+      width: 0%;
+      transition: width 0.5s ease;
+    }
+    .progress-fill.full { background: var(--warn); }
+
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #fafafa;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin: 1px;
+    }
+    .b-yes { background: #d1fae5; color: #065f46; }
+    .b-no { background: #f3f4f6; color: #9ca3af; }
+    .b-dodo { background: #dbeafe; color: #1e40af; }
+    .btn-row-edit {
+      background: #fae8ff;
+      border: 1px solid #e879f9;
+      color: var(--primary-dark);
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .hidden { display: none; }
+    .loader { text-align: center; padding: 20px; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>50 ans Caro 🥳🍹🍾🎈</h1>
+    <div class="dates">Samedi 2 & Dimanche 3 octobre 2027</div>
+    <a class="lieu-link" href="https://www.campinglachaumiere59.com/" target="_blank" rel="noopener">
+      📍 Camping La Chaumière (site web)
+    </a>
+
+    <div class="programme">
+      <div class="prog-step"><strong>Samedi 14h</strong>Café & gâteau</div>
+      <div class="prog-step"><strong>Samedi soir</strong>Apéro, cochon grillé & soirée dansante</div>
+      <div class="prog-step"><strong>Dimanche matin & midi</strong>Petit-déj, rando 10h & fin des restes</div>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tabFormBtn" onclick="switchTab('form')">📝 Répondre</button>
+    <button class="tab-btn" id="tabSummaryBtn" onclick="switchTab('summary')">📊 Voir la synthèse</button>
+  </div>
+
+  <!-- ONGLET FORMULAIRE -->
+  <div id="sectionForm" class="card">
+    <div class="edit-banner">
+      <strong>Déjà répondu ?</strong> Sélectionne ton nom pour modifier ta réponse :
+      <select id="editSelect" onchange="loadForEdit(this.value)">
+        <option value="">— Nouvelle réponse —</option>
+      </select>
+      <button type="button" id="cancelEditBtn" class="btn-cancel-edit hidden" onclick="resetForm()">
+        Annuler la modification et créer une nouvelle réponse
+      </button>
+    </div>
+
+    <form id="rsvpForm" onsubmit="submitForm(event)">
+      <input type="hidden" id="entryId" value="">
+
+      <div class="form-group">
+        <label class="field-label" for="nom">Nom / Prénom ou Famille *</label>
+        <input type="text" id="nom" required placeholder="Ex : Famille Dupont / Marie & Lucas">
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="field-label" for="adultes">Nombre d'adultes *</label>
+          <input type="number" id="adultes" min="0" max="20" value="1" required>
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="enfants">Nombre d'enfants</label>
+          <input type="number" id="enfants" min="0" max="20" value="0">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label">Quand serez-vous présents ? <span class="hint">(cochez tout ce qui s'applique)</span></label>
+        <div class="checkbox-group">
+          <label class="check-card">
+            <input type="checkbox" id="samAprem" checked>
+            <span><strong>Samedi après-midi</strong> (à partir de 14h – café / gâteau)</span>
+          </label>
+          <label class="check-card">
+            <input type="checkbox" id="samSoir" checked>
+            <span><strong>Samedi soir</strong> (apéro / cochon grillé / soirée dansante)</span>
+          </label>
+          <label class="check-card">
+            <input type="checkbox" id="dimanche" checked>
+            <span><strong>Dimanche</strong> (petit-déj / rando 10h / restes du midi)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="dodo">Nuit du samedi au dimanche sur place ?</label>
+        <select id="dodo">
+          <option value="Mobil-home">Oui, je dors sur place (mobil-home / assimilé)</option>
+          <option value="Propre couchage">Oui, avec mon propre couchage (van / camping-car / tente)</option>
+          <option value="Non">Non, je rentre chez moi</option>
+        </select>
+        <div class="hint" id="bedsHint" style="margin-top:4px;"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="nbVeg">
+          Nombre de végétariens (pour le repas du samedi soir)
+          <span class="hint">— information confidentielle, non affichée sur la synthèse publique</span>
+        </label>
+        <input type="number" id="nbVeg" min="0" max="20" placeholder="0 (laisser vide si inchangé en cas de modif)">
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="commentaire">Un petit mot / commentaire</label>
+        <textarea id="commentaire" rows="3" placeholder="Heure d'arrivée, covoiturage, mot doux pour Caro..."></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit" id="submitBtn">Envoyer ma réponse</button>
+      <div id="statusMsg" class="status-msg"></div>
+    </form>
+  </div>
+
+  <!-- ONGLET SYNTHÈSE -->
+  <div id="sectionSummary" class="card hidden">
+    <div id="summaryLoader" class="loader">Chargement des réponses...</div>
+    <div id="summaryContent" class="hidden">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="num" id="statAprem">0</div>
+          <div class="lbl">Samedi après-midi</div>
+        </div>
+        <div class="stat-box">
+          <div class="num" id="statSoir">0</div>
+          <div class="lbl">Samedi soir</div>
+        </div>
+        <div class="stat-box">
+          <div class="num" id="statDim">0</div>
+          <div class="lbl">Dimanche</div>
+        </div>
+        <div class="stat-box">
+          <div class="num" id="statFoyers">0</div>
+          <div class="lbl">Réponses reçues</div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-header">
+          <span>Couchages mobil-homes réservés</span>
+          <span id="bedsText">0 / 65</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="bedsBar"></div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nom / Famille</th>
+              <th>Pers.</th>
+              <th>Présence</th>
+              <th>Nuit</th>
+              <th>Commentaire</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="summaryBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ⬇️ COLLE TON URL APPS SCRIPT ICI (se terminant par /exec)
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbySyzmDw3PnVQkLvUb82GpdDdpV1lQiCb_9MpK2xUoVDIK-K6bfsydElgwl6RcMJ3rwOQ/exec';
+  const MAX_BEDS = 65;
+
+  let allResponses = [];
+
+  function switchTab(tab) {
+    const isForm = tab === 'form';
+    document.getElementById('sectionForm').classList.toggle('hidden', !isForm);
+    document.getElementById('sectionSummary').classList.toggle('hidden', isForm);
+    document.getElementById('tabFormBtn').classList.toggle('active', isForm);
+    document.getElementById('tabSummaryBtn').classList.toggle('active', !isForm);
+  }
+
+  async function fetchResponses() {
+    try {
+      const res = await fetch(SCRIPT_URL);
+      const json = await res.json();
+      if (json.status === 'ok') {
+        allResponses = json.data || [];
+        renderSummary();
+        populateEditDropdown();
+      }
+    } catch (e) {
+      document.getElementById('summaryLoader').textContent = "Impossible de charger la synthèse pour le moment.";
+    }
+  }
+
+  function populateEditDropdown() {
+    const select = document.getElementById('editSelect');
+    const currentVal = select.value;
+    select.innerHTML = '<option value="">— Nouvelle réponse —</option>';
+    allResponses.forEach(r => {
+      const opt = document.createElement('option');
+      opt.value = r.id;
+      opt.textContent = `${r.nom} (${r.adultes + r.enfants} pers.)`;
+      select.appendChild(opt);
+    });
+    select.value = currentVal;
+  }
+
+  function loadForEdit(id) {
+    if (!id) {
+      resetForm();
+      return;
+    }
+    const r = allResponses.find(item => item.id === id);
+    if (!r) return;
+
+    document.getElementById('entryId').value = r.id;
+    document.getElementById('nom').value = r.nom;
+    document.getElementById('adultes').value = r.adultes;
+    document.getElementById('enfants').value = r.enfants;
+    document.getElementById('samAprem').checked = r.samAprem;
+    document.getElementById('samSoir').checked = r.samSoir;
+    document.getElementById('dimanche').checked = r.dimanche;
+    document.getElementById('dodo').value = r.dodo;
+    document.getElementById('nbVeg').value = ''; // volontairement masqué
+    document.getElementById('commentaire').value = r.commentaire || '';
+
+    document.getElementById('submitBtn').textContent = 'Mettre à jour ma réponse';
+    document.getElementById('cancelEditBtn').classList.remove('hidden');
+    document.getElementById('editSelect').value = r.id;
+    switchTab('form');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function resetForm() {
+    document.getElementById('rsvpForm').reset();
+    document.getElementById('entryId').value = '';
+    document.getElementById('editSelect').value = '';
+    document.getElementById('submitBtn').textContent = 'Envoyer ma réponse';
+    document.getElementById('cancelEditBtn').classList.add('hidden');
+    document.getElementById('statusMsg').className = 'status-msg';
+  }
+
+  async function submitForm(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    const msg = document.getElementById('statusMsg');
+    btn.disabled = true;
+    btn.textContent = 'Envoi en cours...';
+    msg.className = 'status-msg';
+
+    const payload = {
+      id: document.getElementById('entryId').value || null,
+      nom: document.getElementById('nom').value.trim(),
+      adultes: parseInt(document.getElementById('adultes').value, 10) || 0,
+      enfants: parseInt(document.getElementById('enfants').value, 10) || 0,
+      samAprem: document.getElementById('samAprem').checked,
+      samSoir: document.getElementById('samSoir').checked,
+      dimanche: document.getElementById('dimanche').checked,
+      dodo: document.getElementById('dodo').value,
+      nbVeg: document.getElementById('nbVeg').value,
+      commentaire: document.getElementById('commentaire').value.trim()
+    };
+
+    try {
+      const res = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      if (json.status === 'ok') {
+        msg.textContent = payload.id ? '✅ Ta réponse a bien été mise à jour !' : '🎉 Merci ! Ta réponse est bien enregistrée.';
+        msg.className = 'status-msg ok';
+        resetForm();
+        await fetchResponses();
+      } else {
+        throw new Error(json.message);
+      }
+    } catch (err) {
+      msg.textContent = '❌ Oups, une erreur est survenue. Réessaie dans un instant.';
+      msg.className = 'status-msg err';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = document.getElementById('entryId').value ? 'Mettre à jour ma réponse' : 'Envoyer ma réponse';
+    }
+  }
+
+  function renderSummary() {
+    let aprem = 0, soir = 0, dim = 0, beds = 0;
+    const tbody = document.getElementById('summaryBody');
+    tbody.innerHTML = '';
+
+    allResponses.forEach(r => {
+      const totalPers = (r.adultes || 0) + (r.enfants || 0);
+      if (r.samAprem) aprem += totalPers;
+      if (r.samSoir) soir += totalPers;
+      if (r.dimanche) dim += totalPers;
+      if (r.dodo === 'Mobil-home') beds += totalPers;
+
+      const tr = document.createElement('tr');
+      const badges = [
+        r.samAprem ? '<span class="badge b-yes">Sam. aprem</span>' : '<span class="badge b-no">Sam. aprem</span>',
+        r.samSoir ? '<span class="badge b-yes">Sam. soir</span>' : '<span class="badge b-no">Sam. soir</span>',
+        r.dimanche ? '<span class="badge b-yes">Dim.</span>' : '<span class="badge b-no">Dim.</span>'
+      ].join('');
+
+      let dodoBadge = '<span class="badge b-no">Non</span>';
+      if (r.dodo === 'Mobil-home') dodoBadge = '<span class="badge b-dodo">Mobil-home</span>';
+      if (r.dodo === 'Propre couchage') dodoBadge = '<span class="badge b-dodo">Van/Tente</span>';
+
+      tr.innerHTML = `
+        <td><strong>${escapeHtml(r.nom)}</strong></td>
+        <td>${totalPers} <span class="hint">(${r.adultes}a${r.enfants > 0 ? ' + ' + r.enfants + 'e' : ''})</span></td>
+        <td>${badges}</td>
+        <td>${dodoBadge}</td>
+        <td>${escapeHtml(r.commentaire)}</td>
+        <td><button class="btn-row-edit" onclick="loadForEdit('${r.id}')">Modifier</button></td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    document.getElementById('statAprem').textContent = aprem;
+    document.getElementById('statSoir').textContent = soir;
+    document.getElementById('statDim').textContent = dim;
+    document.getElementById('statFoyers').textContent = allResponses.length;
+
+    const pct = Math.min(100, Math.round((beds / MAX_BEDS) * 100));
+    document.getElementById('bedsText').textContent = `${beds} / ${MAX_BEDS}`;
+    const bar = document.getElementById('bedsBar');
+    bar.style.width = `${pct}%`;
+    bar.classList.toggle('full', beds >= MAX_BEDS);
+
+    const restant = MAX_BEDS - beds;
+    document.getElementById('bedsHint').textContent = restant > 0
+      ? `Il reste actuellement ${restant} place(s) en mobil-home sur ${MAX_BEDS}.`
+      : `⚠️ Les ${MAX_BEDS} places en mobil-home sont complètes.`;
+
+    document.getElementById('summaryLoader').classList.add('hidden');
+    document.getElementById('summaryContent').classList.remove('hidden');
+  }
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, m => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+  }
+
+  // Chargement initial
+  fetchResponses();
+</script>
+
+</body>
+</html>
