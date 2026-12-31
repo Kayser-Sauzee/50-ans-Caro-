@@ -70,11 +70,20 @@
     }
     .lieu-link:hover { background: #f5d0fe; }
 
+    .programme-title {
+      margin-top: 18px;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
     .programme {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 10px;
-      margin-top: 18px;
       text-align: left;
     }
 
@@ -277,7 +286,7 @@
     }
     .progress-fill.full { background: var(--warn); }
 
-.table-wrap {
+    .table-wrap {
       overflow-x: auto;
       -webkit-overflow-scrolling: touch; /* défilement fluide sur mobile */
       border: 1px solid var(--border);
@@ -384,6 +393,7 @@
       📍 Camping La Chaumière (site web)
     </a>
 
+    <div class="programme-title">Programme du week-end</div>
     <div class="programme">
       <div class="prog-step"><strong>Samedi 15h</strong>Café & gâteau</div>
       <div class="prog-step"><strong>Samedi soir</strong>Apéro, cochon grillé & soirée dansante</div>
@@ -432,7 +442,7 @@
         <div class="checkbox-group">
           <label class="check-card">
             <input type="checkbox" id="samAprem" checked>
-            <span><strong>Samedi après-midi</strong> (à partir de 14h – café / gâteau)</span>
+            <span><strong>Samedi après-midi</strong> (à partir de 15h – café / gâteau)</span>
           </label>
           <label class="check-card">
             <input type="checkbox" id="samSoir" checked>
@@ -453,6 +463,9 @@
           <option value="Non">Non, je rentre chez moi</option>
         </select>
         <div class="hint" id="bedsHint" style="margin-top:4px;"></div>
+        <div class="hint" style="margin-top:4px; font-style: italic;">
+          L'attribution des mobil-homes se fera en fonction des capacités de couchage de chaque logement. Si le quota de logements est atteint dans le camping, nous aurons d'autres solutions. Pas de panique !
+        </div>
       </div>
 
       <div class="form-group">
